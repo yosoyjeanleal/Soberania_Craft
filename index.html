@@ -20,6 +20,7 @@
     --card-bg: rgba(15,52,96,0.55);
     --border: rgba(74,222,128,0.25);
     --radius: 14px;
+    --nav-h: 56px;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior: smooth; }
@@ -39,6 +40,75 @@
     background-size: 40px 40px;
     pointer-events:none; z-index:0;
   }
+
+  /* ── NAV ── */
+  nav {
+    position:sticky; top:0; z-index:500;
+    background:rgba(26,26,46,.92); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    height: var(--nav-h);
+    padding: 0 1.5rem;
+    display:flex; align-items:center; justify-content:space-between;
+    transition: transform .3s ease;
+  }
+  nav.hidden { transform: translateY(-100%); }
+
+  .nav-logo {
+    font-family:'Press Start 2P'; font-size:.75rem;
+    color:var(--green); text-decoration:none; white-space:nowrap;
+  }
+
+  /* Desktop links */
+  .nav-links {
+    display:flex; gap:1.5rem; flex-wrap:wrap;
+  }
+  .nav-links a {
+    color:var(--text-muted); text-decoration:none;
+    font-size:.875rem; font-weight:600; transition:.2s;
+  }
+  .nav-links a:hover { color:var(--green); }
+
+  /* Hamburger button */
+  .hamburger {
+    display:none;
+    background:none; border:none; cursor:pointer;
+    flex-direction:column; gap:5px; padding:6px;
+    z-index:600;
+  }
+  .hamburger span {
+    display:block; width:24px; height:2px;
+    background:var(--green); border-radius:2px;
+    transition: all .3s ease;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity:0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile drawer */
+  .nav-drawer {
+    display:none;
+    position:fixed;
+    top: var(--nav-h); left:0; right:0;
+    background:rgba(22,33,62,.97);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+    flex-direction:column; gap:0;
+    z-index:490;
+    transform:translateY(-110%);
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-drawer.open { transform:translateY(0); }
+  .nav-drawer a {
+    color:var(--text-muted); text-decoration:none;
+    font-size:1rem; font-weight:700;
+    padding:1rem 1.5rem;
+    border-bottom:1px solid rgba(74,222,128,.1);
+    transition:.2s; display:flex; align-items:center; gap:.6rem;
+  }
+  .nav-drawer a:hover { color:var(--green); background:rgba(74,222,128,.05); }
+
+  /* ── HERO ── */
   .hero {
     position:relative;
     min-height: 100vh;
@@ -56,8 +126,8 @@
     opacity:0; animation: floatUp 8s infinite ease-in;
   }
   @keyframes floatUp {
-    0% { transform: translateY(110vh) rotate(0deg); opacity:.7; }
-    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+    0%   { transform: translateY(110vh) rotate(0deg);   opacity:.7; }
+    100% { transform: translateY(-10vh)  rotate(360deg); opacity:0; }
   }
   .logo-badge {
     display:inline-flex; align-items:center; gap:.6rem;
@@ -104,6 +174,8 @@
     transition:all .2s;
   }
   .btn-outline:hover { background:rgba(74,222,128,.1); transform:translateY(-2px); }
+
+  /* ── STATS ── */
   .stats-bar {
     display:flex; flex-wrap:wrap; justify-content:center; gap:1rem;
     padding:1.5rem;
@@ -114,6 +186,8 @@
   .stat { text-align:center; padding:.5rem 1.5rem; }
   .stat-number { font-family:'Press Start 2P'; font-size:1.1rem; color:var(--green); display:block; }
   .stat-label { font-size:.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.07em; margin-top:.3rem; display:block; }
+
+  /* ── SECTIONS ── */
   .section { position:relative; z-index:1; padding:5rem 1.5rem; }
   .container { max-width:1100px; margin:0 auto; }
   .section-header { text-align:center; margin-bottom:3.5rem; }
@@ -130,6 +204,8 @@
     color:#fff; line-height:1.6;
   }
   .section-header p { color:var(--text-muted); margin-top:.8rem; font-size:1rem; max-width:540px; margin-inline:auto; line-height:1.7; }
+
+  /* ── STEPS ── */
   .steps-list { display:flex; flex-direction:column; gap:2rem; position:relative; }
   .steps-list::before {
     content:''; position:absolute; left:32px; top:0; bottom:0; width:2px;
@@ -161,6 +237,8 @@
     transition:all .2s; text-decoration:none;
   }
   .step-img-btn:hover { background:rgba(74,222,128,.2); }
+
+  /* ── MODALS ── */
   .modal-overlay {
     display:none; position:fixed; inset:0; z-index:1000;
     background:rgba(0,0,0,.85); backdrop-filter:blur(6px);
@@ -175,9 +253,9 @@
     box-shadow:0 0 60px rgba(74,222,128,.15);
     animation: scaleIn .25s ease;
   }
-  @keyframes scaleIn { from{transform:scale(.94);opacity:0;} to{transform:scale(1);opacity:1;} }
-  @keyframes fadeIn  { from{opacity:0;} to{opacity:1;} }
-  @keyframes fadeDown{ from{transform:translateY(-20px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+  @keyframes scaleIn  { from{transform:scale(.94);opacity:0;} to{transform:scale(1);opacity:1;} }
+  @keyframes fadeIn   { from{opacity:0;} to{opacity:1;} }
+  @keyframes fadeDown { from{transform:translateY(-20px);opacity:0;} to{transform:translateY(0);opacity:1;} }
   .modal-header {
     display:flex; align-items:center; justify-content:space-between;
     padding:1.25rem 1.5rem; border-bottom:1px solid var(--border);
@@ -200,6 +278,8 @@
     font-size:.88rem; color:var(--text);
   }
   .modal-tip strong { color:var(--green); }
+
+  /* ── FEATURES GRID ── */
   .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
   .feat-card {
     background:var(--card-bg); border:1px solid var(--border);
@@ -214,6 +294,8 @@
   }
   .feat-card h4 { font-weight:800; font-size:1rem; color:#fff; margin-bottom:.4rem; }
   .feat-card p { font-size:.88rem; color:var(--text-muted); line-height:1.65; }
+
+  /* ── FAQ ── */
   .faq-list { display:flex; flex-direction:column; gap:1rem; max-width:750px; margin:0 auto; }
   .faq-item {
     background:var(--card-bg); border:1px solid var(--border);
@@ -226,10 +308,12 @@
     transition:.2s;
   }
   .faq-q:hover { color:var(--green); }
-  .faq-q .arrow { font-size:.7rem; transition:.2s; color:var(--green); }
+  .faq-q .arrow { font-size:.7rem; transition:.2s; color:var(--green); flex-shrink:0; margin-left:.5rem; }
   .faq-q.open .arrow { transform:rotate(180deg); }
   .faq-a { display:none; padding:0 1.5rem 1.1rem; color:var(--text-muted); font-size:.9rem; line-height:1.7; }
   .faq-a.open { display:block; animation:fadeDown .2s ease; }
+
+  /* ── FOOTER ── */
   footer {
     text-align:center; padding:2.5rem 1.5rem;
     border-top:1px solid var(--border);
@@ -240,28 +324,23 @@
     font-family:'Press Start 2P'; font-size:.9rem; color:var(--green);
     margin-bottom:.6rem; display:block;
   }
-  nav {
-    position:sticky; top:0; z-index:500;
-    background:rgba(26,26,46,.85); backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
-    padding:.75rem 1.5rem;
-    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem;
-  }
-  .nav-logo { font-family:'Press Start 2P'; font-size:.75rem; color:var(--green); text-decoration:none; }
-  .nav-links { display:flex; gap:1.5rem; flex-wrap:wrap; }
-  .nav-links a { color:var(--text-muted); text-decoration:none; font-size:.875rem; font-weight:600; transition:.2s; }
-  .nav-links a:hover { color:var(--green); }
+
+  /* ── PROGRESS BAR ── */
   .progress-bar {
     position:fixed; top:0; left:0; height:3px;
     background:var(--green); z-index:9999;
     box-shadow:0 0 8px var(--green-glow);
     transition:width .1s;
   }
-  @media(max-width:600px){
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:720px){
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .nav-drawer { display:flex; }
     .steps-list::before { left:20px; }
     .step-num { min-width:36px; height:36px; font-size:.65rem; }
-    nav { padding:.6rem 1rem; }
-    .nav-links { gap:1rem; }
+    nav { padding:0 1rem; }
   }
 </style>
 </head>
@@ -269,8 +348,11 @@
 
 <div class="progress-bar" id="progress"></div>
 
-<nav>
+<!-- NAV -->
+<nav id="mainNav">
   <a class="nav-logo" href="#">&#9935; SC</a>
+
+  <!-- Desktop -->
   <div class="nav-links">
     <a href="#inicio">Inicio</a>
     <a href="#pasos">Guía</a>
@@ -278,8 +360,23 @@
     <a href="#multijugador">Multijugador</a>
     <a href="#faq">FAQ</a>
   </div>
+
+  <!-- Hamburger -->
+  <button class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <a href="#inicio"       onclick="closeDrawer()">🏠 Inicio</a>
+  <a href="#pasos"        onclick="closeDrawer()">📖 Guía de Instalación</a>
+  <a href="#mods"         onclick="closeDrawer()">🔧 Mods</a>
+  <a href="#multijugador" onclick="closeDrawer()">🌐 Multijugador</a>
+  <a href="#faq"          onclick="closeDrawer()">❓ FAQ</a>
+</div>
+
+<!-- HERO -->
 <section class="hero" id="inicio">
   <div class="hero-particles" id="particles"></div>
   <div class="logo-badge">&#9935; Tutorial Oficial &middot; Soberanía Craft</div>
@@ -291,6 +388,7 @@
   </div>
 </section>
 
+<!-- STATS -->
 <div class="stats-bar">
   <div class="stat"><span class="stat-number">7</span><span class="stat-label">Pasos Claros</span></div>
   <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Mods Incluidos</span></div>
@@ -298,6 +396,7 @@
   <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Gratis</span></div>
 </div>
 
+<!-- INSTALACIÓN -->
 <section class="section" id="pasos">
   <div class="container">
     <div class="section-header">
@@ -356,6 +455,7 @@
   </div>
 </section>
 
+<!-- MODS -->
 <section class="section" id="mods" style="background:rgba(14,52,96,.15);">
   <div class="container">
     <div class="section-header">
@@ -392,6 +492,7 @@
   </div>
 </section>
 
+<!-- MULTIJUGADOR -->
 <section class="section" id="multijugador">
   <div class="container">
     <div class="section-header">
@@ -420,10 +521,10 @@
       </div>
 
     </div>
-
-
+  </div>
 </section>
 
+<!-- FAQ -->
 <section class="section" id="faq" style="background:rgba(14,52,96,.15);">
   <div class="container">
     <div class="section-header">
@@ -447,10 +548,7 @@
         <button class="faq-q" onclick="toggleFaq(this)">Me aparece "versión incompatible" al conectarme <span class="arrow">▼</span></button>
         <div class="faq-a">Verifica que en el launcher tengas seleccionado <strong>Forge 1.20.1</strong>. También revisa que hayas instalado todos los mods del pack oficial y no falte ninguno.</div>
       </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">¿Dónde consigo el pack de mods? <span class="arrow">▼</span></button>
-        <div class="faq-a">Únete a nuestro Discord y busca el canal <strong>#pack-de-mods</strong>. Ahí encontrarás el link de descarga actualizado con todos los archivos necesarios.</div>
-      </div>
+
     </div>
   </div>
 </section>
@@ -461,16 +559,16 @@
   <p style="margin-top:.4rem; font-size:.78rem;">Hecho con ❤️ para la comunidad</p>
 </footer>
 
-<!-- MODALS -->
+<!-- ════ MODALS ════ -->
 <div class="modal-overlay" id="modal1" onclick="closeModal(event,'modal1')">
   <div class="modal-box">
     <div class="modal-header">
       <h3>Paso 1 – Descargar TLauncher</h3>
-      <button class="modal-close" onclick="document.getElementById('modal1').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal1').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/1.png" alt="Sitio oficial TLauncher">
-      <p>Entra a <strong style="color:var(--green)">tlauncher.org</strong> y haz clic en el botón blanco <strong>"DOWNLOAD TL"</strong>. Está disponible para Windows, macOS y Linux. Una vez descargado, ejecuta el instalador y sigue las instrucciones.</p>
+      <p>Entra a <strong style="color:var(--green)">tlauncher.org</strong> y haz clic en el botón blanco <strong>"DOWNLOAD TL"</strong>. Disponible para Windows, macOS y Linux. Una vez descargado, ejecuta el instalador y sigue las instrucciones.</p>
       <div class="modal-tip"><strong>💡 Tip:</strong> Descarga siempre desde la web oficial para evitar archivos maliciosos.</div>
     </div>
   </div>
@@ -480,7 +578,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3>Paso 2 – Pantalla Principal del Launcher</h3>
-      <button class="modal-close" onclick="document.getElementById('modal2').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal2').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/2.png" alt="TLauncher abierto">
@@ -494,7 +592,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3>Paso 3 – Seleccionar Forge 1.20.1</h3>
-      <button class="modal-close" onclick="document.getElementById('modal3').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal3').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/9.png" alt="Seleccionar versión Forge 1.20.1">
@@ -508,7 +606,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3>Paso 4 – Entrar al Juego</h3>
-      <button class="modal-close" onclick="document.getElementById('modal4').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal4').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/3.png" alt="Botón entrar al juego">
@@ -522,7 +620,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3>Paso 5 – Minecraft Cargado con Forge</h3>
-      <button class="modal-close" onclick="document.getElementById('modal5').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal5').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/10.png" alt="Pantalla principal Minecraft Forge">
@@ -536,7 +634,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3>Paso 6 – Pantalla Multijugador</h3>
-      <button class="modal-close" onclick="document.getElementById('modal6').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal6').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/5.png" alt="Pantalla multijugador">
@@ -550,7 +648,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3>Paso 7 – Ingresar IP del Servidor</h3>
-      <button class="modal-close" onclick="document.getElementById('modal7').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal7').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/6.png" alt="Conexión directa IP">
@@ -564,7 +662,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3>Mods – Abrir %appdata%</h3>
-      <button class="modal-close" onclick="document.getElementById('modal8').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal8').classList.remove('active');document.body.style.overflow=''">✕</button>
     </div>
     <div class="modal-body">
       <img src="/img/7.png" alt="Ejecutar appdata">
@@ -575,38 +673,84 @@
 </div>
 
 <script>
-window.addEventListener('scroll',()=>{
-  const d=document.documentElement;
-  const pct=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100;
-  document.getElementById('progress').style.width=pct+'%';
-});
+  /* ── Progress bar ── */
+  window.addEventListener('scroll', () => {
+    const d = document.documentElement;
+    const pct = (d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
 
-const pc=document.getElementById('particles');
-const cols=['#4ade80','#fbbf24','#0ea5e9','#a78bfa'];
-for(let i=0;i<20;i++){
-  const s=document.createElement('span');
-  s.style.cssText=`left:${Math.random()*100}%;width:${4+Math.random()*8}px;height:${4+Math.random()*8}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*8}s;animation-duration:${6+Math.random()*6}s;`;
-  pc.appendChild(s);
-}
-
-function openModal(id){
-  document.getElementById(id).classList.add('active');
-  document.body.style.overflow='hidden';
-}
-function closeModal(e,id){
-  if(e.target===e.currentTarget){
-    document.getElementById(id).classList.remove('active');
-    document.body.style.overflow='';
+  /* ── Floating particles ── */
+  const pc = document.getElementById('particles');
+  const cols = ['#4ade80','#fbbf24','#0ea5e9','#a78bfa'];
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('span');
+    s.style.cssText = `left:${Math.random()*100}%;width:${4+Math.random()*8}px;height:${4+Math.random()*8}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*8}s;animation-duration:${6+Math.random()*6}s;`;
+    pc.appendChild(s);
   }
-}
 
-function toggleFaq(btn){
-  const ans=btn.nextElementSibling;
-  const isOpen=ans.classList.contains('open');
-  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
-  document.querySelectorAll('.faq-q').forEach(b=>b.classList.remove('open'));
-  if(!isOpen){ans.classList.add('open');btn.classList.add('open');}
-}
+  /* ── Nav auto-hide on scroll ── */
+  let lastScroll = 0;
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    const cur = window.scrollY;
+    if (cur > lastScroll && cur > 80) {
+      nav.classList.add('hidden');
+      closeDrawer(); // close drawer when nav hides
+    } else {
+      nav.classList.remove('hidden');
+    }
+    lastScroll = cur;
+  }, { passive: true });
+
+  /* ── Hamburger / Drawer ── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('navDrawer');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = drawer.classList.contains('open');
+    if (isOpen) {
+      closeDrawer();
+    } else {
+      drawer.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+
+  // Close drawer on outside click
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !drawer.contains(e.target)) {
+      closeDrawer();
+    }
+  });
+
+  /* ── Modals ── */
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(e, id) {
+    if (e.target === e.currentTarget) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  /* ── FAQ ── */
+  function toggleFaq(btn) {
+    const ans    = btn.nextElementSibling;
+    const isOpen = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(b => b.classList.remove('open'));
+    if (!isOpen) { ans.classList.add('open'); btn.classList.add('open'); }
+  }
 </script>
 </body>
 </html>
