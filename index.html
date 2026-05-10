@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soberanía Craft – Guía de Instalación</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #4ade80;
+    --green-dark: #16a34a;
+    --green-glow: rgba(74,222,128,0.35);
+    --stone: #1a1a2e;
+    --stone2: #16213e;
+    --stone3: #0f3460;
+    --gold: #fbbf24;
+    --sky: #0ea5e9;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(15,52,96,0.55);
+    --border: rgba(74,222,128,0.25);
+    --radius: 14px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--stone);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(74,222,128,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,222,128,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none; z-index:0;
+  }
+  .hero {
+    position:relative;
+    min-height: 100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding: 2rem 1.5rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(14,165,233,.25) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74,222,128,.15) 0%, transparent 70%);
+    overflow:hidden;
+  }
+  .hero-particles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .hero-particles span {
+    position:absolute; width:6px; height:6px;
+    background:var(--green); border-radius:1px;
+    opacity:0; animation: floatUp 8s infinite ease-in;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity:.7; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+  }
+  .logo-badge {
+    display:inline-flex; align-items:center; gap:.6rem;
+    background: rgba(74,222,128,.12);
+    border:1px solid var(--green);
+    border-radius:999px; padding:.4rem 1.2rem;
+    font-size:.75rem; font-weight:700; letter-spacing:.08em;
+    color:var(--green); text-transform:uppercase;
+    margin-bottom:1.5rem;
+    animation: fadeDown .6s ease both;
+  }
+  .hero h1 {
+    font-family:'Press Start 2P', monospace;
+    font-size: clamp(1.5rem, 5vw, 3.2rem);
+    line-height:1.5; color:#fff;
+    text-shadow: 0 0 40px var(--green-glow), 0 2px 0 #000;
+    animation: fadeDown .7s .1s ease both;
+    margin-bottom:1rem;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero-sub {
+    font-size:1.15rem; color:var(--text-muted); max-width:560px;
+    line-height:1.7; animation: fadeDown .7s .2s ease both;
+    margin-bottom:2.5rem;
+  }
+  .hero-cta {
+    display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;
+    animation: fadeDown .7s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--green); color:#0a0a0a;
+    font-weight:800; font-size:1rem; padding:.85rem 2rem;
+    border-radius:var(--radius); border:none; cursor:pointer;
+    text-decoration:none; display:inline-flex; align-items:center; gap:.5rem;
+    transition: all .2s; box-shadow: 0 0 24px var(--green-glow);
+  }
+  .btn-primary:hover { background:#86efac; transform:translateY(-2px); }
+  .btn-outline {
+    background:transparent; color:var(--green);
+    font-weight:700; font-size:1rem; padding:.85rem 2rem;
+    border-radius:var(--radius); border:2px solid var(--green);
+    cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; gap:.5rem;
+    transition:all .2s;
+  }
+  .btn-outline:hover { background:rgba(74,222,128,.1); transform:translateY(-2px); }
+  .stats-bar {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:1rem;
+    padding:1.5rem;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:rgba(22,33,62,.6); backdrop-filter:blur(8px);
+    position:relative; z-index:1;
+  }
+  .stat { text-align:center; padding:.5rem 1.5rem; }
+  .stat-number { font-family:'Press Start 2P'; font-size:1.1rem; color:var(--green); display:block; }
+  .stat-label { font-size:.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.07em; margin-top:.3rem; display:block; }
+  .section { position:relative; z-index:1; padding:5rem 1.5rem; }
+  .container { max-width:1100px; margin:0 auto; }
+  .section-header { text-align:center; margin-bottom:3.5rem; }
+  .section-tag {
+    display:inline-block; background:rgba(74,222,128,.1);
+    color:var(--green); font-size:.7rem; font-weight:800;
+    letter-spacing:.1em; text-transform:uppercase;
+    padding:.35rem .9rem; border-radius:99px;
+    border:1px solid rgba(74,222,128,.3);
+    margin-bottom:1rem;
+  }
+  .section-header h2 {
+    font-family:'Press Start 2P'; font-size:clamp(1rem, 3vw, 1.7rem);
+    color:#fff; line-height:1.6;
+  }
+  .section-header p { color:var(--text-muted); margin-top:.8rem; font-size:1rem; max-width:540px; margin-inline:auto; line-height:1.7; }
+  .steps-list { display:flex; flex-direction:column; gap:2rem; position:relative; }
+  .steps-list::before {
+    content:''; position:absolute; left:32px; top:0; bottom:0; width:2px;
+    background:linear-gradient(to bottom, var(--green), transparent);
+  }
+  .step-card {
+    display:flex; gap:1.5rem; align-items:flex-start;
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:var(--radius); padding:1.5rem;
+    backdrop-filter:blur(12px);
+    transition:all .25s; cursor:pointer;
+  }
+  .step-card:hover { border-color:var(--green); transform:translateX(6px); box-shadow:0 0 30px rgba(74,222,128,.1); }
+  .step-num {
+    min-width:48px; height:48px; border-radius:10px;
+    background:var(--green); color:#000;
+    font-family:'Press Start 2P'; font-size:.85rem;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; box-shadow:0 0 16px var(--green-glow);
+  }
+  .step-body { flex:1; }
+  .step-body h3 { font-size:1.15rem; font-weight:800; color:#fff; margin-bottom:.4rem; }
+  .step-body p { font-size:.9rem; color:var(--text-muted); line-height:1.65; margin-bottom:.8rem; }
+  .step-img-btn {
+    display:inline-flex; align-items:center; gap:.4rem;
+    background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.3);
+    color:var(--green); font-size:.8rem; font-weight:700;
+    padding:.4rem .9rem; border-radius:8px; cursor:pointer;
+    transition:all .2s; text-decoration:none;
+  }
+  .step-img-btn:hover { background:rgba(74,222,128,.2); }
+  .modal-overlay {
+    display:none; position:fixed; inset:0; z-index:1000;
+    background:rgba(0,0,0,.85); backdrop-filter:blur(6px);
+    align-items:center; justify-content:center; padding:1.5rem;
+  }
+  .modal-overlay.active { display:flex; animation: fadeIn .2s ease; }
+  .modal-box {
+    background: var(--stone2);
+    border:1px solid var(--border);
+    border-radius:18px; max-width:780px; width:100%;
+    max-height:90vh; overflow-y:auto;
+    box-shadow:0 0 60px rgba(74,222,128,.15);
+    animation: scaleIn .25s ease;
+  }
+  @keyframes scaleIn { from{transform:scale(.94);opacity:0;} to{transform:scale(1);opacity:1;} }
+  @keyframes fadeIn  { from{opacity:0;} to{opacity:1;} }
+  @keyframes fadeDown{ from{transform:translateY(-20px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+  .modal-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.25rem 1.5rem; border-bottom:1px solid var(--border);
+    position:sticky; top:0; background:var(--stone2); z-index:10;
+  }
+  .modal-header h3 { font-weight:800; font-size:1.1rem; color:#fff; }
+  .modal-close {
+    background:rgba(255,255,255,.08); border:none; color:#fff;
+    width:34px; height:34px; border-radius:8px; cursor:pointer;
+    font-size:1.1rem; display:flex; align-items:center; justify-content:center;
+    transition:.2s;
+  }
+  .modal-close:hover { background:rgba(255,255,255,.16); }
+  .modal-body { padding:1.5rem; }
+  .modal-body img { width:100%; border-radius:10px; margin-bottom:1rem; border:1px solid var(--border); }
+  .modal-body p { color:var(--text-muted); line-height:1.7; font-size:.95rem; }
+  .modal-tip {
+    background:rgba(74,222,128,.08); border-left:3px solid var(--green);
+    padding:.9rem 1rem; border-radius:0 8px 8px 0; margin-top:1rem;
+    font-size:.88rem; color:var(--text);
+  }
+  .modal-tip strong { color:var(--green); }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+  .feat-card {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:var(--radius); padding:1.75rem;
+    backdrop-filter:blur(8px); transition:.25s;
+  }
+  .feat-card:hover { border-color:var(--green); box-shadow:0 0 20px rgba(74,222,128,.08); }
+  .feat-icon {
+    width:48px; height:48px; border-radius:12px;
+    background:rgba(74,222,128,.12); display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; margin-bottom:1rem;
+  }
+  .feat-card h4 { font-weight:800; font-size:1rem; color:#fff; margin-bottom:.4rem; }
+  .feat-card p { font-size:.88rem; color:var(--text-muted); line-height:1.65; }
+  .faq-list { display:flex; flex-direction:column; gap:1rem; max-width:750px; margin:0 auto; }
+  .faq-item {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:var(--radius); overflow:hidden; backdrop-filter:blur(8px);
+  }
+  .faq-q {
+    width:100%; text-align:left; background:none; border:none;
+    color:#fff; font-family:inherit; font-weight:700; font-size:.95rem;
+    padding:1.1rem 1.5rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+    transition:.2s;
+  }
+  .faq-q:hover { color:var(--green); }
+  .faq-q .arrow { font-size:.7rem; transition:.2s; color:var(--green); }
+  .faq-q.open .arrow { transform:rotate(180deg); }
+  .faq-a { display:none; padding:0 1.5rem 1.1rem; color:var(--text-muted); font-size:.9rem; line-height:1.7; }
+  .faq-a.open { display:block; animation:fadeDown .2s ease; }
+  footer {
+    text-align:center; padding:2.5rem 1.5rem;
+    border-top:1px solid var(--border);
+    color:var(--text-muted); font-size:.85rem;
+    background:rgba(22,33,62,.4); position:relative; z-index:1;
+  }
+  footer .footer-logo {
+    font-family:'Press Start 2P'; font-size:.9rem; color:var(--green);
+    margin-bottom:.6rem; display:block;
+  }
+  nav {
+    position:sticky; top:0; z-index:500;
+    background:rgba(26,26,46,.85); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:.75rem 1.5rem;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem;
+  }
+  .nav-logo { font-family:'Press Start 2P'; font-size:.75rem; color:var(--green); text-decoration:none; }
+  .nav-links { display:flex; gap:1.5rem; flex-wrap:wrap; }
+  .nav-links a { color:var(--text-muted); text-decoration:none; font-size:.875rem; font-weight:600; transition:.2s; }
+  .nav-links a:hover { color:var(--green); }
+  .progress-bar {
+    position:fixed; top:0; left:0; height:3px;
+    background:var(--green); z-index:9999;
+    box-shadow:0 0 8px var(--green-glow);
+    transition:width .1s;
+  }
+  @media(max-width:600px){
+    .steps-list::before { left:20px; }
+    .step-num { min-width:36px; height:36px; font-size:.65rem; }
+    nav { padding:.6rem 1rem; }
+    .nav-links { gap:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav>
+  <a class="nav-logo" href="#">&#9935; SC</a>
+  <div class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#pasos">Guía</a>
+    <a href="#mods">Mods</a>
+    <a href="#multijugador">Multijugador</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-particles" id="particles"></div>
+  <div class="logo-badge">&#9935; Tutorial Oficial &middot; Soberanía Craft</div>
+  <h1><span>SOBERANÍA</span><br>CRAFT</h1>
+  <p class="hero-sub">Guía completa para instalar Minecraft con TLauncher, agregar mods con Forge y unirte a nuestro servidor. ¡Paso a paso, sin complicaciones!</p>
+  <div class="hero-cta">
+    <a href="#pasos" class="btn-primary">🚀 Comenzar Guía</a>
+    <a href="#multijugador" class="btn-outline">🌐 Unirme al Servidor</a>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-number">7</span><span class="stat-label">Pasos Claros</span></div>
+  <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Mods Incluidos</span></div>
+  <div class="stat"><span class="stat-number">1.20.1</span><span class="stat-label">Versión Forge</span></div>
+  <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Gratis</span></div>
+</div>
+
+<section class="section" id="pasos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">📖 Instalación paso a paso</span>
+      <h2>CÓMO INSTALAR<br>MINECRAFT</h2>
+      <p>Sigue cada paso en orden. Haz clic en cada tarjeta para ver la imagen de referencia.</p>
+    </div>
+    <div class="steps-list">
+
+      <div class="step-card" onclick="openModal('modal1')">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Descargar TLauncher</h3>
+          <p>Visita <strong style="color:var(--green)">tlauncher.org</strong> y haz clic en el botón <strong>"DOWNLOAD TL"</strong>. TLauncher está disponible para Windows, macOS y Linux de forma gratuita.</p>
+          <span class="step-img-btn">📸 Ver captura →</span>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="openModal('modal2')">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Abrir el Launcher</h3>
+          <p>Una vez instalado, abre TLauncher. Verás la pantalla principal con servidores recomendados y noticias de Minecraft. Puedes cerrar el popup inicial.</p>
+          <span class="step-img-btn">📸 Ver captura →</span>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="openModal('modal3')">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Elegir la Versión (Forge 1.20.1)</h3>
+          <p>En la parte inferior del launcher, haz clic en el menú desplegable y selecciona <strong style="color:var(--green)">Forge 1.20.1</strong>. Esta versión es compatible con todos los mods del servidor.</p>
+          <span class="step-img-btn">📸 Ver captura →</span>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="openModal('modal4')">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Entrar al Juego</h3>
+          <p>Escribe tu nombre de usuario en el campo <em>"Cuentas"</em> y haz clic en el botón naranja <strong style="color:var(--gold)">"Entrar al juego"</strong>. El launcher descargará los archivos automáticamente.</p>
+          <span class="step-img-btn">📸 Ver captura →</span>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="openModal('modal5')">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <h3>Pantalla Principal de Minecraft</h3>
+          <p>¡Minecraft ha cargado con Forge! Confirma que aparece <strong style="color:var(--green)">Forge 47.4.20</strong> y el número de mods cargados en la esquina inferior izquierda.</p>
+          <span class="step-img-btn">📸 Ver captura →</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mods" style="background:rgba(14,52,96,.15);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🔧 Mods</span>
+      <h2>INSTALAR MODS<br>CON FORGE</h2>
+      <p>Agrega los mods del servidor para poder conectarte sin problemas.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card" onclick="openModal('modal8')" style="cursor:pointer;">
+        <div class="feat-icon">📁</div>
+        <h4>Abrir %appdata%</h4>
+        <p>Presiona <strong style="color:var(--green)">Win + R</strong>, escribe <code style="color:var(--gold)">%appdata%</code> y presiona Enter. Entra a la carpeta <code>.minecraft</code>. <span class="step-img-btn" style="display:inline-flex;margin-top:.5rem;">📸 Ver →</span></p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🗂️</div>
+        <h4>Carpeta mods</h4>
+        <p>Dentro de <code>.minecraft</code>, abre la carpeta <strong style="color:var(--green)">mods</strong>. Si no existe, créala manualmente.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⬇️</div>
+        <h4>Copiar los mods</h4>
+        <p>Descarga los archivos <code>.jar</code> del pack oficial y cópialos dentro de la carpeta <code>mods</code>. Deben ser para versión 1.20.1.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">✅</div>
+        <h4>Verificar en el juego</h4>
+        <p>Al iniciar, la pantalla mostrará <strong style="color:var(--green)">"X mods cargados"</strong> en la esquina inferior izquierda. ¡Listo!</p>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem; background:rgba(74,222,128,.07); border:1px solid rgba(74,222,128,.2); border-radius:var(--radius); padding:1.5rem;">
+      <h4 style="color:var(--green); font-weight:800; margin-bottom:.6rem;">📦 Pack de Mods Soberanía Craft</h4>
+      <p style="color:var(--text-muted); font-size:.9rem; line-height:1.7;">Nuestro servidor incluye 15 mods seleccionados para una experiencia survival mejorada. El administrador te enviará el pack completo por Discord. Asegúrate de tener exactamente los mismos mods para evitar errores de conexión.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="multijugador">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🌐 Multijugador</span>
+      <h2>UNIRTE AL<br>SERVIDOR</h2>
+      <p>Conéctate al servidor de Soberanía Craft en pocos pasos.</p>
+    </div>
+    <div class="steps-list" style="max-width:720px; margin:0 auto;">
+
+      <div class="step-card" onclick="openModal('modal6')">
+        <div class="step-num">06</div>
+        <div class="step-body">
+          <h3>Ir a Multijugador</h3>
+          <p>Desde el menú principal haz clic en <strong style="color:var(--green)">"Multijugador"</strong> y luego en el botón <strong>"Conexión directa"</strong> para ingresar la IP del servidor.</p>
+          <span class="step-img-btn">📸 Ver captura →</span>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="openModal('modal7')">
+        <div class="step-num">07</div>
+        <div class="step-body">
+          <h3>Ingresar la IP del Servidor</h3>
+          <p>En el campo <strong>"IP del servidor"</strong> (1), escribe la dirección del servidor. Luego haz clic en <strong style="color:var(--green)">"Entrar al servidor"</strong> (2). ¡Bienvenido a Soberanía Craft!</p>
+          <span class="step-img-btn">📸 Ver captura →</span>
+        </div>
+      </div>
+
+    </div>
+
+
+</section>
+
+<section class="section" id="faq" style="background:rgba(14,52,96,.15);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">❓ Preguntas Frecuentes</span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿TLauncher es seguro? <span class="arrow">▼</span></button>
+        <div class="faq-a">TLauncher es uno de los launchers más populares para Minecraft. Descárgalo siempre desde <strong>tlauncher.org</strong> oficial para evitar versiones modificadas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Necesito cuenta de Minecraft premium? <span class="arrow">▼</span></button>
+        <div class="faq-a">No. TLauncher permite jugar sin cuenta premium. Solo escribe un nombre de usuario y haz clic en "Entrar al juego".</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Por qué usar exactamente Forge 1.20.1? <span class="arrow">▼</span></button>
+        <div class="faq-a">El servidor de Soberanía Craft corre en Forge 1.20.1. Si usas otra versión o Fabric, no podrás conectarte. Los mods también deben ser compatibles con esta versión.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Me aparece "versión incompatible" al conectarme <span class="arrow">▼</span></button>
+        <div class="faq-a">Verifica que en el launcher tengas seleccionado <strong>Forge 1.20.1</strong>. También revisa que hayas instalado todos los mods del pack oficial y no falte ninguno.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Dónde consigo el pack de mods? <span class="arrow">▼</span></button>
+        <div class="faq-a">Únete a nuestro Discord y busca el canal <strong>#pack-de-mods</strong>. Ahí encontrarás el link de descarga actualizado con todos los archivos necesarios.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">&#9935; SOBERANÍA CRAFT</span>
+  <p>Guía de instalación oficial &middot; Forge 1.20.1 &middot; TLauncher</p>
+  <p style="margin-top:.4rem; font-size:.78rem;">Hecho con ❤️ para la comunidad</p>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal1" onclick="closeModal(event,'modal1')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Paso 1 – Descargar TLauncher</h3>
+      <button class="modal-close" onclick="document.getElementById('modal1').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/1.png" alt="Sitio oficial TLauncher">
+      <p>Entra a <strong style="color:var(--green)">tlauncher.org</strong> y haz clic en el botón blanco <strong>"DOWNLOAD TL"</strong>. Está disponible para Windows, macOS y Linux. Una vez descargado, ejecuta el instalador y sigue las instrucciones.</p>
+      <div class="modal-tip"><strong>💡 Tip:</strong> Descarga siempre desde la web oficial para evitar archivos maliciosos.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal2" onclick="closeModal(event,'modal2')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Paso 2 – Pantalla Principal del Launcher</h3>
+      <button class="modal-close" onclick="document.getElementById('modal2').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/2.png" alt="TLauncher abierto">
+      <p>Al abrir TLauncher verás la pantalla principal con noticias y servidores recomendados. En la parte inferior está la barra donde introduces tu usuario y eliges la versión.</p>
+      <div class="modal-tip"><strong>💡 Tip:</strong> Puedes cerrar el popup de servidores haciendo clic en la X.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal3" onclick="closeModal(event,'modal3')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Paso 3 – Seleccionar Forge 1.20.1</h3>
+      <button class="modal-close" onclick="document.getElementById('modal3').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/9.png" alt="Seleccionar versión Forge 1.20.1">
+      <p>En la barra inferior del launcher, haz clic en el menú desplegable de versiones. Busca y selecciona <strong style="color:var(--green)">Forge 1.20.1</strong>. La flecha roja en la imagen señala exactamente dónde hacer clic.</p>
+      <div class="modal-tip"><strong>⚠️ Importante:</strong> Si no ves Forge 1.20.1, desplázate hacia abajo en el menú o filtra por "Forge".</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal4" onclick="closeModal(event,'modal4')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Paso 4 – Entrar al Juego</h3>
+      <button class="modal-close" onclick="document.getElementById('modal4').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/3.png" alt="Botón entrar al juego">
+      <p>Escribe tu <strong>nombre de usuario</strong> en el campo de la izquierda y luego presiona el botón naranja <strong style="color:var(--gold)">"Entrar al juego"</strong>. El launcher descargará Minecraft y Forge automáticamente si es la primera vez.</p>
+      <div class="modal-tip"><strong>💡 Tip:</strong> La primera descarga puede tardar varios minutos. Ten paciencia.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal5" onclick="closeModal(event,'modal5')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Paso 5 – Minecraft Cargado con Forge</h3>
+      <button class="modal-close" onclick="document.getElementById('modal5').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/10.png" alt="Pantalla principal Minecraft Forge">
+      <p>¡Minecraft ha iniciado correctamente! En la esquina inferior izquierda aparece <strong style="color:var(--green)">Forge 47.4.20 · Minecraft 1.20.1 · 15 mods cargados</strong>. Eso confirma que todo está funcionando.</p>
+      <div class="modal-tip"><strong>✅ Listo:</strong> Si ves "15 mods cargados" el pack está correctamente instalado.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal6" onclick="closeModal(event,'modal6')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Paso 6 – Pantalla Multijugador</h3>
+      <button class="modal-close" onclick="document.getElementById('modal6').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/5.png" alt="Pantalla multijugador">
+      <p>Desde el menú principal haz clic en <strong>"Multijugador"</strong>. Verás la lista de servidores y en la parte inferior los botones de acción. Haz clic en <strong style="color:var(--green)">"Conexión directa"</strong> (la flecha roja lo señala).</p>
+      <div class="modal-tip"><strong>💡 Tip:</strong> Usa "Añadir servidor" para guardar la IP y no escribirla cada vez.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal7" onclick="closeModal(event,'modal7')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Paso 7 – Ingresar IP del Servidor</h3>
+      <button class="modal-close" onclick="document.getElementById('modal7').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/6.png" alt="Conexión directa IP">
+      <p><strong style="color:var(--green)">① Campo IP:</strong> Escribe la dirección del servidor de Soberanía Craft.<br><br><strong style="color:var(--gold)">② Entrar al servidor:</strong> Haz clic en este botón para conectarte. ¡En segundos estarás dentro!</p>
+      <div class="modal-tip"><strong>🌐 IP del servidor:</strong> soberaniacraft.net — Pídela en Discord si cambia.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal8" onclick="closeModal(event,'modal8')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Mods – Abrir %appdata%</h3>
+      <button class="modal-close" onclick="document.getElementById('modal8').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="/img/7.png" alt="Ejecutar appdata">
+      <p>Presiona <strong style="color:var(--green)">Win + R</strong> para abrir el cuadro "Ejecutar". Escribe <code style="color:var(--gold);background:rgba(0,0,0,.3);padding:.1rem .4rem;border-radius:4px">%appdata%</code> y haz clic en <strong>Aceptar</strong>. Se abrirá el explorador directamente en la carpeta Roaming donde está <code>.minecraft</code>.</p>
+      <div class="modal-tip"><strong>💡 Tip:</strong> Dentro de .minecraft encontrarás: saves (mundos), mods, resourcepacks, etc.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  const pct=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+
+const pc=document.getElementById('particles');
+const cols=['#4ade80','#fbbf24','#0ea5e9','#a78bfa'];
+for(let i=0;i<20;i++){
+  const s=document.createElement('span');
+  s.style.cssText=`left:${Math.random()*100}%;width:${4+Math.random()*8}px;height:${4+Math.random()*8}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*8}s;animation-duration:${6+Math.random()*6}s;`;
+  pc.appendChild(s);
+}
+
+function openModal(id){
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e,id){
+  if(e.target===e.currentTarget){
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow='';
+  }
+}
+
+function toggleFaq(btn){
+  const ans=btn.nextElementSibling;
+  const isOpen=ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(b=>b.classList.remove('open'));
+  if(!isOpen){ans.classList.add('open');btn.classList.add('open');}
+}
+</script>
+</body>
+</html>
